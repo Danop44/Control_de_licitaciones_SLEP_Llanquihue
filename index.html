@@ -4,7 +4,7 @@
  <meta charset="utf-8">
  <meta name="viewport" content="width=device-width, initial-scale=1">
  <meta name="theme-color" content="#143c55">
- <title>SLEP Llanquihue | Coordinación de Compras</title>
+ <title>SLEP Llanquihue | Demo Day · Coordinación de licitaciones</title>
  <meta name="description" content="Prototipo interactivo para revisar fechas, coordinar bases técnicas y demostrar avisos entre unidades requirentes y Compras.">
  <style>
  :root{--ink:#142d3e;--navy:#143c55;--blue:#176585;--teal:#167b75;--cream:#f6f6f1;--white:#fff;--line:#dce4e5;--muted:#536a77;--red:#b4432c;--redwash:#fff2e9;--green:#18734d;--greenwash:#eaf7ef;--yellow:#f0be5e;--shadow:0 11px 35px rgba(19,48,63,.08)}
@@ -29,112 +29,33 @@
  .bpmn-panel{background:white;border:1px solid var(--line);border-radius:11px;padding:18px 20px;margin:0 0 19px;box-shadow:var(--shadow)}.bpmn-panel h3{font-size:22px;margin:0 0 14px}.bpmn-panel svg{display:block;width:100%;height:auto;max-height:310px}.bpmn-panel .lane-label{font-family:"Segoe UI",Arial,sans-serif;font-size:18px;font-weight:800;fill:#fff}.bpmn-panel .node-label{font-family:"Segoe UI",Arial,sans-serif;font-size:15px;font-weight:750;fill:#244758}.bpmn-panel .node{fill:#fff;stroke:#8fa9b6;stroke-width:2}.bpmn-panel .node.hot,.bpmn-panel .decision.hot{fill:#d8eef5;stroke:#176b90;stroke-width:4}.bpmn-panel .flow-line{fill:none;stroke:#217b82;stroke-width:3}.bpmn-panel .flow-dash{fill:none;stroke:#aa7f35;stroke-width:2.5;stroke-dasharray:7 6}.bpmn-panel .decision{fill:#fff7e8;stroke:#bd893a;stroke-width:2}.bpmn-panel .stage-text{font-size:13px;fill:#607c88}
  @media(max-width:1000px){.case-management{grid-template-columns:1fr}.portfolio-strip{grid-template-columns:repeat(3,1fr)}.portfolio-kpi strong{font-size:36px}}@media(max-width:760px){.portfolio-strip{grid-template-columns:1fr;gap:9px}.portfolio-kpi{padding:16px}.portfolio-kpi strong{font-size:35px}.action-route{display:block}.action-route button{margin-top:13px}.management-main,.management-side{padding:20px}.management-side .metric-big{font-size:43px}.bpmn-panel{overflow:auto}.bpmn-panel svg{min-width:850px}}
  @media(max-width:760px){.photo-band{min-height:150px;padding:20px}.photo-band h3{font-size:26px}.photo-band .caption{display:none}}
- /* Panel de cartera */
- .dashboard-hero{min-height:270px;grid-template-columns:minmax(0,1.65fr) minmax(290px,.65fr)}
- .dashboard-hero .hero-content{padding:37px 40px 33px}
- .dashboard-hero h1{font-size:clamp(38px,4vw,57px);margin:11px 0}
- .dashboard-hero .hero-content p{max-width:650px;font-size:19px}
- .dashboard-hero .hero-side{background:rgba(12,47,66,.6)}
- .dash-hero-num{display:block;font-size:72px;line-height:1;font-weight:900;letter-spacing:-.06em;margin:13px 0 5px}
- .dash-hero-num small{font-size:26px;letter-spacing:0}
- .dash-hero-sub{color:#e1ebec;font-size:16px;line-height:1.4}
- .dashboard-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(355px,.83fr);gap:18px;margin-top:23px}
- .dashboard-cases{overflow:hidden}
- .dash-head{padding:27px 29px 16px;display:flex;justify-content:space-between;align-items:end;gap:12px}
- .dash-head h2{font-size:29px;margin:0}
- .dash-head p{font-size:15px;color:#64808a;margin:7px 0 0}
- .dash-count{background:#e9f1f1;color:#31586a;border-radius:40px;padding:7px 12px;font-size:14px;font-weight:800;white-space:nowrap}
- .dash-filters{display:flex;gap:8px;padding:0 29px 19px;border-bottom:1px solid #e0e8e7;flex-wrap:wrap}
- .dash-filters button{border:1px solid #cfdcdf;border-radius:6px;background:#fff;color:#4c6877;padding:9px 14px;font-size:15px;font-weight:750}
- .dash-filters button.active{background:#143e59;color:#fff;border-color:#143e59}
- .dash-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-bottom:1px solid #e0e8e7;padding:0 22px 0 8px;border-left:5px solid transparent}
- .dash-item:last-child{border-bottom:0}
- .dash-item.critical{border-left-color:#b94b34}
- .dash-item.selected{background:#edf5f7}
- .dash-select{display:grid;grid-template-columns:minmax(0,1fr) 106px;align-items:center;gap:12px;text-align:left;border:0;background:transparent;padding:19px 16px 19px 18px;min-width:0}
- .dash-select:hover .dash-item-name{text-decoration:underline}
- .dash-item-name{display:block;font-weight:850;font-size:19px;line-height:1.3;color:#193b4e}
- .dash-meta{display:block;color:#6c818a;font-size:14px;margin-top:5px;line-height:1.45}
- .dash-stage{display:block;margin-top:8px;font-size:13px;font-weight:800;color:#2c6f7d}
- .dash-days{text-align:right;font-size:28px;line-height:1;font-weight:900;color:#b04530;white-space:nowrap}
- .dash-days.good{color:#197650}
- .dash-days small{display:block;font-size:12px;color:#6d838a;font-weight:700;margin-top:7px;letter-spacing:0}
- .dash-open{border:1px solid #94b0bb;background:#fff;color:#174f69;border-radius:6px;padding:12px 15px;font-size:15px;font-weight:850;white-space:nowrap}
- .dash-open:hover{background:#e5f1f5}
- .dashboard-focus{padding:28px;background:#f9fbfb}
- .dashboard-focus h3{font-size:30px;letter-spacing:-.035em;margin:7px 0 15px}
- .focus-top{display:flex;justify-content:space-between;gap:15px;align-items:center}
- .focus-status{display:inline-block;background:#e7eff3;border-radius:20px;padding:7px 11px;color:#275c73;font-weight:850;font-size:13px}
- .focus-delay{font-size:44px;line-height:1;font-weight:900;letter-spacing:-.055em;color:#ac442e;margin:7px 0}
- .focus-delay.good{color:#18714d}
- .focus-detail{color:#607985;font-size:16px;margin:8px 0 15px}
- .focus-action{border-top:1px solid #dbe6e6;padding-top:16px;margin-top:13px}
- .focus-action label{display:block;color:#67818b;font-size:13px;text-transform:uppercase;letter-spacing:.055em;font-weight:850}
- .focus-action strong{display:block;font-size:21px;line-height:1.35;margin-top:5px}
- .focus-buttons{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 14px}
- .focus-buttons .main-btn,.focus-buttons .outline-btn{font-size:16px;padding:11px 15px;min-height:48px}
- .dash-mini-title{font-size:17px;font-weight:850;margin:24px 0 12px}
- .dash-mini-route{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
- .dash-mini-route div{background:#e9eff0;border-top:4px solid #cbd8dd;border-radius:5px;padding:10px 6px 11px;text-align:center;color:#607c87}
- .dash-mini-route div.done{background:#e7f4ed;border-top-color:#2f916a;color:#1e7152}
- .dash-mini-route div.active{background:#e0eff6;border-top-color:#236b8a;color:#145470}
- .dash-mini-route span{display:block;font-size:13px;font-weight:800}
- .dash-mini-route strong{display:block;font-size:12px;line-height:1.3;margin-top:5px}
- .dash-activity{padding-top:17px;margin-top:16px;border-top:1px solid #dce6e6}
- .dash-activity h4{font-size:17px;margin:0 0 10px}
- .dash-activity div{font-size:14px;color:#5c7883;border-left:3px solid #a6c3ce;padding:2px 0 2px 12px;margin-bottom:10px}
- .dash-activity b{display:block;color:#2b5366;font-size:15px}
- .dash-bottom{font-size:13px;color:#6a7e86;margin:14px 3px}
- @media(max-width:1130px){.dashboard-grid{grid-template-columns:1fr}.dashboard-focus{display:block}.dash-mini-route{max-width:680px}}
- @media(max-width:760px){.dashboard-hero{display:block;min-height:0}.dashboard-hero .hero-content{padding:27px 23px}.dashboard-hero h1{font-size:40px}.dashboard-hero .hero-side{padding:17px 23px}.dash-hero-num{font-size:45px}.dashboard-grid{gap:13px}.dash-head{padding:22px 18px 14px}.dash-head h2{font-size:24px}.dash-filters{padding:0 18px 13px}.dash-item{padding-right:10px}.dash-select{grid-template-columns:minmax(0,1fr) 78px;gap:7px;padding:15px 7px 15px 12px}.dash-item-name{font-size:16px}.dash-meta{font-size:12px}.dash-days{font-size:22px}.dash-open{padding:9px;font-size:13px}.dashboard-focus{padding:21px}.dashboard-focus h3{font-size:25px}.dash-mini-route{grid-template-columns:repeat(4,1fr)}}
- </style>
+ 
+ /* Ajustes para la demostración: misma identidad visual, menor desplazamiento. */
+ .masthead{height:66px}.nav-wrap{position:sticky;top:0;z-index:25;box-shadow:0 2px 6px #143c5510}.nav button{min-height:49px;padding:12px 20px;font-size:16px}.wrap{padding-top:18px}.page.active{animation:none}.hero{min-height:190px}.hero-content{padding:22px 32px}.hero-content h1{font-size:clamp(32px,3.2vw,46px);margin-bottom:8px}.hero-content p{margin-bottom:12px}.hero-content .signal{margin-top:12px}.hero-side{padding:24px}.hero-date{font-size:49px}.photo-band{min-height:105px;padding:18px 26px}.photo-band h3{font-size:25px}.portfolio-strip{margin-top:8px}.portfolio-kpi{padding:12px 20px}.portfolio-kpi strong{font-size:35px}.panel{box-shadow:none}.bpmn-panel svg{max-height:210px}.flow-main,.flow-aside,.management-main,.management-side{padding:22px}.roles{margin-bottom:14px}.role{min-height:76px;padding:10px 14px}.role .letter{width:26px;height:26px;font-size:14px}.flow-step{min-height:83px;padding:10px}.action-area{padding:18px;margin-top:14px}.action-area h3{font-size:24px}.action-buttons{margin-top:12px}.main-btn{font-size:16px;min-height:44px;padding:10px 17px}.outline-btn{font-size:15px;padding:9px 14px}.case-actions button{min-height:44px}.section-top{margin-bottom:14px}.section-top h2{margin-bottom:6px}.demo-toolbar{max-width:1450px;margin:auto;padding:10px 28px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--muted);background:#fff;border-top:1px solid var(--line)}.demo-toolbar strong{color:var(--navy)}.demo-toolbar button,.small-action{background:#fff;border:1px solid #a9bdc5;color:var(--navy);border-radius:5px;padding:7px 11px;font-size:14px;font-weight:700}.demo-toolbar .guide-start{background:var(--navy);color:white;border-color:var(--navy)}.demo-toolbar .date-label{margin-left:auto}.demo-guide{margin:0 0 16px;padding:13px 17px;border:1px solid #c7d8dc;background:#edf4f5;display:flex;gap:16px;align-items:center;justify-content:space-between;border-radius:6px}.demo-guide p{font-size:15px;margin:0}.demo-guide strong{display:block;font-size:16px}.demo-guide button{white-space:nowrap}.deadline-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);background:white;margin:0 0 14px;border-radius:6px;overflow:hidden}.deadline-strip>div{padding:12px 17px;border-right:1px solid var(--line)}.deadline-strip>div:last-child{border:0}.deadline-strip small{display:block;color:var(--muted)}.deadline-strip b{font-size:19px}.monitor-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.monitor-box{background:white;border:1px solid var(--line);padding:22px;border-radius:7px}.monitor-box h3{margin-bottom:8px}.monitor-box table{white-space:normal}.monitor-box th,.monitor-box td{padding:11px 8px;font-size:15px}.monitor-box td:nth-child(2){font-weight:800}.monitor-box .hint{font-size:14px;color:var(--muted)}.metric-alert{color:var(--red)}.metric-ok{color:var(--green)}.focus-target{outline:3px solid #d99d3e;outline-offset:4px}.focus-note{font-size:14px}.sim-tag{font-size:13px;color:#536a77}.case-actions button:disabled{opacity:.5;cursor:not-allowed}.demo-toolbar button:hover,.small-action:hover{background:#e7f0f2}.demo-toolbar .guide-start:hover{background:#215a78}.nav{overflow-x:auto}.nav button{white-space:nowrap}.management-side .field{padding:9px 0}.management-side .field strong{font-size:17px}.management-main h3{font-size:25px}.table-outer td{padding:12px 13px}.table-outer th{padding:11px 13px}.flow-history{max-height:350px;overflow:auto}.demo-toolbar .date-label{white-space:nowrap}.demo-toolbar button:disabled{opacity:.5}.plan-note{font-size:14px;color:var(--muted);margin:10px 0}.case-actions{margin-top:12px}.action-area textarea{width:100%;min-height:80px;border:1px solid #a9bdc5;border-radius:5px;padding:10px;font:inherit;font-size:15px}.small-note{font-size:13px;color:var(--muted)}@media(max-width:760px){.demo-toolbar{padding:8px 14px}.demo-toolbar .date-label{margin-left:0}.demo-guide{align-items:start;flex-direction:column}.deadline-strip,.monitor-grid{grid-template-columns:1fr}.deadline-strip>div{border-right:0;border-bottom:1px solid var(--line)}.masthead-right button{padding:6px 10px;font-size:12px}.hero-side{padding:20px}.nav button{padding:12px 13px}.monitor-box{padding:15px}}
+ 
+ .case-context{font-size:14px;color:var(--navy);font-weight:700}.demo-toolbar{padding-top:8px;padding-bottom:8px}.demo-toolbar button:disabled{opacity:.45;cursor:default}.work-summary,.operational-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 18px}.work-stat{background:#fff;border:1px solid var(--line);border-radius:6px;padding:15px 17px;border-top:3px solid #a9c3c8}.work-stat small{display:block;font-size:14px;font-weight:700;min-height:20px}.work-stat strong{display:block;font-size:35px;line-height:1.1;margin:8px 0;letter-spacing:-.04em}.work-stat span{display:block;font-size:13px;color:var(--muted);line-height:1.4}.work-stat b{font-size:14px;display:block;margin:2px 0 6px}.work-stat.attention{border-top-color:var(--red)}.work-stat.attention strong{color:var(--red)}.work-stat strong.metric-alert{color:var(--red)}.work-stat strong.metric-ok{color:var(--green)}.dash-priority{padding:15px 18px}.dash-priority table,.table-outer table{white-space:normal}.dash-priority td,.dash-priority th{padding:11px 10px;font-size:15px}.metric-section{margin-top:22px}.metric-section h3{margin:0}.metric-section p{font-size:15px}.historical{margin-top:16px}.flow-diagram{margin-top:22px}.flow-diagram .photo-band{margin-top:14px}.recovery-panel{margin-top:14px;background:#fff5e9;border-left:3px solid #b77a2c;padding:14px 16px;border-radius:4px}.recovery-panel.resolved{background:#eff5f5;border-color:#43867d}.recovery-panel p{font-size:14px;margin:5px 0 10px}.modal-text label{display:block;font-size:15px;font-weight:700;margin:13px 0}.modal-text select,.modal-text input{display:block;width:100%;margin-top:5px;padding:9px;border:1px solid #a8bec6;background:#fff;border-radius:4px;font:inherit}.table-outer td{font-size:15px}.table-outer .subrow{font-size:13px}.table-outer .case-name{font-size:16px}.table-outer th{font-size:13px}.table-outer button{white-space:nowrap}.section-top h2{font-size:31px}.flow-history{max-height:360px;overflow:auto}.guide-start,.demo-guide{display:none!important}@media(max-width:900px){.work-summary,.operational-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{overflow-x:auto}.nav button{white-space:nowrap}.monitor-grid{grid-template-columns:1fr}.demo-toolbar .date-label{margin-left:0}}@media(max-width:550px){.work-summary,.operational-grid{grid-template-columns:1fr}.case-context{width:100%}.masthead-right span{display:none}}
+</style>
 </head>
 <body>
  <div class="topline"></div>
  <header class="masthead">
   <div class="identity"><div class="seal">SL</div><div><strong>SLEP Llanquihue</strong><small>Servicio Local de Educación Pública</small></div></div>
-  <div class="masthead-right"><span>Coordinación de licitaciones</span><button id="reset-all">Restablecer caso</button></div>
+  <div class="masthead-right"><span>Prototipo · entorno simulado</span><button id="reset-all">Restablecer simulación</button></div>
  </header>
- <div class="nav-wrap"><nav class="nav" aria-label="Vistas del prototipo">
-  <button class="active" data-tab="dashboard">01 &nbsp; Dashboard</button><button data-tab="planilla">02 &nbsp; Planilla</button><button data-tab="panorama">03 &nbsp; Impacto</button><button data-tab="flujo">04 &nbsp; Coordinación</button><button data-tab="avisos">05 &nbsp; Correos</button>
- </nav></div>
+ <div class="nav-wrap"><nav class="nav" aria-label="Módulos del sistema">
+  <button class="active" data-tab="planilla">Cartera de licitaciones</button><button data-tab="flujo">Expediente técnico</button><button data-tab="avisos">Notificaciones</button><button data-tab="control">Dashboard de gestión</button><button data-tab="panorama">Simulador de plazos</button>
+ </nav><div class="demo-toolbar"><span class="case-context" id="case-context"></span><span class="date-label">Fecha simulada: <strong id="sim-date"></strong></span><button id="advance-day">+1 día hábil</button><button id="advance-due">Avanzar tras vencimiento</button><button id="fullscreen">Pantalla completa</button></div></div>
  <main class="wrap">
-  <section class="page active" id="page-dashboard">
-   <div class="hero dashboard-hero">
-    <div class="hero-content"><div class="overline">Planificación de compras · SLEP Llanquihue</div><h1>Control de licitaciones</h1><p>Requerimientos, bases técnicas y fechas críticas en un solo lugar.</p><div class="signal"><div class="line"></div><span>Planificación · Unidades requirentes · Compras</span></div></div>
-    <div class="hero-side"><span class="eyebrow">ALERTA PRIORITARIA · INICIO VENCIDO</span><span class="dash-hero-num">102 <small>días</small></span><span class="dash-hero-sub">Suministro de transporte para salidas</span></div>
-    <span class="photo-credit">Escuela Rural Colegual · El Heraldo Austral</span>
+  <section class="page" id="page-panorama">
+   <div class="hero">
+    <div class="hero-content"><div class="overline">Planificación de compras · SLEP Llanquihue</div><h1>Transporte escolar<br>2027</h1><p>Para iniciar el servicio a tiempo, las bases técnicas deben llegar a Compras con margen para revisión y correcciones.</p><div class="signal"><div class="line"></div><span>Unidad requirente → Compras → Mercado Público</span></div></div>
+    <div class="hero-side"><span class="eyebrow">EL SERVICIO DEBE ESTAR OPERATIVO EL</span><div class="hero-date" id="hero-date">01 MAR<br>2027</div><span class="sub">179 días de proceso planificados</span></div>
+    <span class="photo-credit">Escuela Rural Colegual · Imagen: El Heraldo Austral</span>
    </div>
-   <div class="portfolio-strip" aria-label="Cartera institucional al 13 de septiembre de 2026">
+   <p class="plan-note" style="margin:12px 0 0">Diagnóstico histórico · corte fijo 13 de septiembre de 2026 (independiente del reloj de simulación)</p><div class="portfolio-strip" aria-label="Cartera de requerimientos al 13 de septiembre de 2026">
     <div class="portfolio-kpi"><strong>33</strong><span>Requerimientos</span><small>Cartera institucional · septiembre 2026</small></div>
     <div class="portfolio-kpi danger"><strong>9</strong><span>Inicios con plazo vencido</span><small>Corte 13/09/2026</small></div>
     <div class="portfolio-kpi danger"><strong>$3.332 MM</strong><span>Montos asociados a esos 9 procesos</span><small>Corte 13/09/2026</small></div>
-   </div>
-   <div class="dashboard-grid">
-    <section class="panel dashboard-cases">
-     <div class="dash-head"><div><span class="kicker">Cartera priorizada</span><h2>Procesos en seguimiento</h2><p>Ordenados por urgencia de inicio · Control al 15/09/2026</p></div><span class="dash-count" id="dash-count">4 procesos</span></div>
-     <div class="dash-filters" aria-label="Filtrar procesos"><button class="active" data-dash-filter="all">Todos · 4</button><button data-dash-filter="late">Vencidos · 2</button><button data-dash-filter="ahead">En plazo · 2</button></div>
-     <div id="dash-list"></div>
-    </section>
-    <aside class="panel dashboard-focus">
-     <div class="focus-top"><span class="kicker">Expediente seleccionado</span><span class="focus-status" id="dash-status">Bases pendientes</span></div>
-     <h3 id="dash-focus-name">Transporte Escolar 2027</h3>
-     <div class="focus-delay" id="dash-focus-days">−12 días</div>
-     <p class="focus-detail" id="dash-focus-detail">Inicio límite 03 sept 2026 · Meta 01 mar 2027</p>
-     <div class="focus-action"><label>Próxima acción</label><strong id="dash-focus-action">Unidad requirente · Entregar bases técnicas</strong></div>
-     <div class="focus-buttons"><button class="main-btn" id="dash-open">Abrir expediente</button><button class="outline-btn" id="dash-flow">Ver coordinación</button></div>
-     <div class="dash-mini-title">Avance hacia la consulta de mercado</div>
-     <div class="dash-mini-route" id="dash-mini-route"></div>
-     <div class="dash-activity"><h4>Movimientos registrados</h4><div id="dash-activity"></div></div>
-    </aside>
-   </div>
-   <p class="dash-bottom">Fuente: Informe 2 y planilla de seguimiento SLEP · Cortes del 13 y 15 de septiembre de 2026.</p>
-  </section>
-  <section class="page" id="page-panorama">
-   <div class="hero">
-    <div class="hero-content"><div class="overline">Planificación de compras · SLEP Llanquihue</div><h1>Transporte escolar<br>2027</h1><p>La fecha de inicio depende de que las bases técnicas lleguen a Compras con tiempo para revisarlas.</p><div class="signal"><div class="line"></div><span>Unidad requirente → Compras → Mercado Público</span></div></div>
-    <div class="hero-side"><span class="eyebrow">EL SERVICIO DEBE ESTAR OPERATIVO EL</span><div class="hero-date" id="hero-date">01 MAR<br>2027</div><span class="sub">179 días de proceso planificados</span></div>
-    <span class="photo-credit">Escuela Rural Colegual · Imagen: El Heraldo Austral</span>
    </div>
    <div class="headline-row"><h2>Pérdida de holgura en bases técnicas</h2><span class="hint">Escenario de corrección · días corridos</span></div>
    <div class="scenario">
@@ -157,37 +78,46 @@
      <div class="chain-item alert" id="step-ready-wrap"><span class="step">4 · Servicio listo</span><b id="step-ready">13 mar 2027</b><small id="step-ready-sub">Meta: 01 mar 2027</small></div>
     </div>
    </div>
-   <div class="bottom-note" id="model-note">Horizonte formal: 179 días corridos. Escenario de corrección anterior a la consulta de mercado.</div>
-   <div class="action-route"><div><strong id="route-title">Transporte Escolar 2027 · Inicio vencido</strong><p id="route-sub">12 días transcurridos desde el inicio límite. No se registra fecha real.</p></div><button class="main-btn" id="goto-alert">Gestionar atraso</button></div>
+   <div class="bottom-note" id="model-note">Horizonte formal: 179 días corridos. Simulador independiente del expediente operativo.</div>
+   <div class="action-route"><div><strong id="route-title">Transporte Escolar 2027 · Compromiso vencido</strong><p id="route-sub">12 días transcurridos desde el inicio límite. No se registra fecha real.</p></div><button class="main-btn" id="goto-alert">Gestionar atraso</button></div>
   </section>
-  <section class="page" id="page-planilla">
-   <div class="section-top"><div><span class="kicker">Cartera institucional</span><h2>Seguimiento de licitaciones</h2><p>Fechas de inicio, holgura y tareas técnicas asociadas.</p></div><span class="pill">Control al 15/09/2026</span></div>
-   <div class="panel">
+  <section class="page active" id="page-planilla">
+   <div class="section-top"><div><span class="kicker">Planificación y control de gestión</span><h2>Cartera de licitaciones</h2><p>Identifique los expedientes que necesitan atención y gestione la siguiente tarea.</p></div><span class="pill" id="control-date-label">Control al 15/09/2026</span></div>
+   <div class="work-summary" id="work-summary"></div><div class="panel">
     <div class="sheet-head"><span class="sheet-icon">X</span><div><b>Seguimiento de licitaciones 2026–2029</b><small>Hoja: Seguimiento · Fecha meta e inicio límite calculado</small></div></div>
-    <div style="padding:0 23px"><div class="sheet-toolbar"><span>Fecha real de inicio · Holgura · Próxima acción</span><span class="mini-tag">4 procesos de la planilla</span></div></div>
-    <div class="table-outer"><table><thead><tr><th>Licitación</th><th>Meta</th><th>Inicio límite</th><th>Inicio real</th><th>Holgura</th><th>Estado de bases</th><th></th></tr></thead><tbody id="plan-rows"></tbody></table></div>
+    <div style="padding:0 23px"><div class="sheet-toolbar"><span>Calendario institucional y estado del expediente técnico</span><span class="mini-tag">4 procesos de la planilla</span></div></div>
+    <div class="table-outer"><table><thead><tr><th>Licitación</th><th>Meta</th><th>Inicio límite</th><th>Margen proyectado</th><th>Estado de bases</th><th>Responsable / próxima acción</th><th></th></tr></thead><tbody id="plan-rows"></tbody></table></div>
    </div>
-   <div class="case-management">
+   <p class="plan-note">Cuatro expedientes de referencia. El estado, las fechas de trabajo y los compromisos son simulados y no modifican la cartera institucional.</p><div class="deadline-strip" id="deadline-strip"></div><div class="case-management">
     <div class="panel management-main">
      <span class="kicker">Expediente técnico</span><h3 id="case-title">Transporte Escolar 2027</h3>
      <div class="mini-stage" id="manage-stages"></div>
      <div id="manage-task"></div>
-     <div id="manage-mail"></div>
+     <div id="manage-mail"></div><div id="manage-recovery"></div>
     </div>
     <aside class="panel management-side">
      <h3>Control de plazo</h3><span class="metric-big" id="manage-days">12 días</span><p id="manage-days-text">Desde el inicio límite sin fecha real registrada.</p>
-     <div class="field"><span>Estado</span><strong id="manage-status">Sin inicio · Sin aviso</strong></div>
-     <div class="field"><span>Fecha de preparación técnica</span><strong id="manage-prep">06 ago 2026</strong></div>
+     <div class="field"><span>Estado de preparación</span><strong id="manage-status">Sin inicio · Sin aviso</strong></div>
+     <div class="field"><span>Inicio de preparación técnica (F − T − R)</span><strong id="manage-prep">06 ago 2026</strong></div>
      <div class="field"><span>Próximo responsable</span><strong id="manage-owner">Unidad requirente</strong></div>
-     <div class="field"><span>Compromiso registrado</span><strong id="manage-commit">—</strong></div>
-     <div class="field"><span>Término estimado · escenario</span><strong id="manage-estimated-date">Sin fecha</strong><small id="manage-estimated-gap">A la espera de compromiso de entrega.</small></div>
+     <div class="field"><span>Compromiso original de la tarea</span><strong id="manage-commit">—</strong></div>
+     <div class="field"><span>Holgura respecto del inicio formal</span><strong id="manage-holga">Por estimar</strong></div><div class="field"><span>Término estimado · escenario</span><strong id="manage-estimated-date">Sin fecha</strong><small id="manage-estimated-gap">A la espera de compromiso de entrega.</small></div>
     </aside>
    </div>
    <details class="schedule-details"><summary>Ver las 16 etapas del modelo para una licitación grande con Toma de Razón</summary><div class="details-body" id="stage-list"></div></details>
   </section>
   <section class="page" id="page-flujo">
    <div class="section-top"><div><span class="kicker">La coordinación antes de Mercado Público</span><h2>¿Quién tiene que actuar ahora?</h2><p id="flow-process-name">Transporte escolar 2027 · Bases técnicas</p></div><span class="pill" id="workflow-state">Pendiente de entrega</span></div>
-   <div class="photo-band"><div><h3>Unidad requirente · Compras · Planificación</h3><p>Bases técnicas y observaciones antes de la consulta de mercado</p></div><span class="caption">Escuela Rural Loncotoro · El Heraldo Austral</span></div>
+   <div class="flow-layout">
+    <div class="panel flow-main">
+     <div class="roles" aria-label="Cambiar de área"><button class="role active" data-role="unidad"><span class="letter">U</span><strong>Unidad requirente</strong><small>Prepara y corrige</small></button><button class="role" data-role="compras"><span class="letter">C</span><strong>Compras</strong><small>Revisa y devuelve</small></button><button class="role" data-role="planificacion"><span class="letter">P</span><strong>Planificación</strong><small>Sigue los hitos</small></button></div>
+     <div class="flow-steps" id="flow-steps"></div>
+     <div class="action-area"><span class="owner-tag" id="action-owner">Tarea asignada · Unidad requirente</span><h3 id="action-heading">Entregar bases técnicas</h3><p id="action-description">La unidad prepara el documento y lo envía para revisión.</p><div class="action-buttons" id="action-buttons"></div><div class="mini-docs" id="docchips"></div><div id="flow-recovery"></div></div>
+     <div class="flow-history"><h3>Registro de movimientos</h3><div id="history-items"></div></div>
+    </div>
+    <aside class="panel flow-aside"><h3>Mi bandeja</h3><div class="inbox-state"><span class="kicker" id="inbox-who">UNIDAD REQUIRENTE</span><strong id="inbox-heading">1 tarea pendiente</strong><p id="inbox-description">Enviar las bases técnicas a Compras.</p></div><div class="last-mail"><span class="kicker">AVISO MÁS RECIENTE</span><div id="flow-latest"><p class="no-mail">Todavía no hay avisos. Entrega las bases para iniciar el recorrido.</p></div></div></aside>
+   </div>
+   <details class="schedule-details flow-diagram"><summary>Ver diagrama del proceso y sus responsables</summary>   <div class="photo-band"><div><h3>Unidad requirente · Compras · Planificación</h3><p>Bases técnicas y observaciones antes de la consulta de mercado</p></div><span class="caption">Escuela Rural Loncotoro · El Heraldo Austral</span></div>
    <div class="bpmn-panel">
     <h3>Preparación técnica y circuito de observaciones</h3>
     <svg viewBox="0 0 1080 285" role="img" aria-label="Flujo por carriles. Planificación fija hitos, observa plazos y escala; la unidad requirente entrega y corrige bases; Compras revisa y aprueba, o devuelve observaciones.">
@@ -207,24 +137,20 @@
      <path class="flow-dash" d="M534 214 V92 H871 V70" marker-end="url(#arrdash)"/>
     </svg>
    </div>
-   <div class="flow-layout">
-    <div class="panel flow-main">
-     <div class="roles" aria-label="Cambiar de área"><button class="role active" data-role="unidad"><span class="letter">U</span><strong>Unidad requirente</strong><small>Prepara y corrige</small></button><button class="role" data-role="compras"><span class="letter">C</span><strong>Compras</strong><small>Revisa y devuelve</small></button><button class="role" data-role="planificacion"><span class="letter">P</span><strong>Planificación</strong><small>Sigue los hitos</small></button></div>
-     <div class="flow-steps" id="flow-steps"></div>
-     <div class="action-area"><span class="owner-tag" id="action-owner">Tarea asignada · Unidad requirente</span><h3 id="action-heading">Entregar bases técnicas</h3><p id="action-description">La unidad prepara el documento y lo envía para revisión.</p><div class="action-buttons" id="action-buttons"></div><div class="mini-docs" id="docchips"></div></div>
-     <div class="flow-history"><h3>Registro de movimientos</h3><div id="history-items"></div></div>
-    </div>
-    <aside class="panel flow-aside"><h3>Mi bandeja</h3><div class="inbox-state"><span class="kicker" id="inbox-who">UNIDAD REQUIRENTE</span><strong id="inbox-heading">1 tarea pendiente</strong><p id="inbox-description">Enviar las bases técnicas a Compras.</p></div><div class="last-mail"><span class="kicker">AVISO MÁS RECIENTE</span><div id="flow-latest"><p class="no-mail">Todavía no hay avisos. Entrega las bases para iniciar el recorrido.</p></div></div></aside>
-   </div>
+</details>
   </section>
   <section class="page" id="page-avisos">
    <div class="section-top"><div><span class="kicker">Correo institucional</span><h2>Notificaciones y respuesta</h2><p>Aviso, responsable, fecha comprometida y seguimiento.</p></div><span class="pill">Sin envío externo</span></div>
    <div class="mail-layout">
-    <div class="panel rule-card"><h3>Reglas de aviso</h3><div class="rule"><span class="circle">28</span><div><strong>Inicio de preparación</strong><p>Reserva técnica para una licitación grande con TdR.</p></div><button data-alert="28">Generar</button></div><div class="rule warn"><span class="circle">7</span><div><strong>Inicio próximo</strong><p>Sin bases recibidas, 7 días antes del inicio límite.</p></div><button data-alert="7">Generar</button></div><div class="rule late"><span class="circle">+1</span><div><strong>Inicio vencido</strong><p>Días transcurridos, tarea pendiente y plan de recuperación.</p></div><button data-alert="0">Generar</button></div><h3 style="margin-top:25px">Bandeja de avisos <span id="mail-count" class="pill">0</span></h3><div class="mail-list" id="mail-list"><div class="zero">Sin avisos registrados.</div></div></div>
+    <div class="panel rule-card"><h3>Reglas de aviso</h3><p class="small-note">Avisos registrados por las acciones y vencimientos del expediente. No se envían correos externos.</p><div class="rule"><span class="circle" id="reserve-circle">R</span><div><strong>Inicio de preparación</strong><p>Reserva ajustada por tramo y categoría (parámetros de demostración).</p></div></div><div class="rule warn"><span class="circle">1</span><div><strong>Seguimiento preventivo</strong><p>Un día hábil antes del vencimiento de una tarea abierta (parámetro simulado).</p></div></div><div class="rule late"><span class="circle">+1</span><div><strong>Inicio vencido</strong><p>Al vencer una tarea abierta, se informa a jefatura y Planificación.</p></div></div><h3 style="margin-top:25px">Bandeja de avisos <span id="mail-count" class="pill">0</span></h3><div class="mail-list" id="mail-list"><div class="zero">Sin avisos registrados.</div></div></div>
     <div class="panel email-card"><div class="email-window"><div class="email-top"><span>Correo institucional · Expediente enlazado</span><span class="traffic">● ● ●</span></div><div class="email-meta"><div><label>Para</label><strong id="mail-to">Unidad requirente</strong></div><div><label>CC</label><span id="mail-cc">Compras</span></div><div><label>Asunto</label><strong id="mail-subject">Recordatorio: bases técnicas</strong></div></div><div class="email-body"><h3 id="mail-title">Revisión de bases técnicas</h3><p id="mail-body">El plazo de inicio del proceso está próximo. Favor revisar la fecha de entrega y las observaciones pendientes.</p><div class="email-action" id="mail-action">Acción requerida: entregar bases técnicas a Compras.</div><div class="case-actions"><button class="main-btn positive" id="mail-direct-action" style="display:none">Acusar recepción</button><button class="outline-btn" id="mail-open-task">Abrir expediente</button></div></div><div class="email-footer">Vista de correo no conectada a envíos externos.</div></div></div>
    </div>
   </section>
- </main>
+ <section class="page" id="page-control"><div class="section-top"><div><span class="kicker">Planificación y control de gestión</span><h2>Dashboard de gestión</h2><p>Priorice los expedientes que requieren intervención y compruebe el cumplimiento de las tareas.</p></div><span class="pill">Cartera simulada · 4 expedientes</span></div>
+ <div class="work-summary" id="dash-summary"></div><div class="panel dash-priority"><div class="panel-h"><h3>Expedientes y próxima decisión</h3><span class="hint">Seleccione un caso para actuar</span></div><div class="table-outer"><table><thead><tr><th>Expediente</th><th>Estado</th><th>Holgura proyectada</th><th>Responsable y acción</th><th></th></tr></thead><tbody id="dash-priority"></tbody></table></div></div>
+ <div class="section-top metric-section"><div><h3>Indicadores operativos</h3><p>Calculados a partir de los compromisos y rondas de corrección de los cuatro expedientes simulados.</p></div></div><div class="operational-grid" id="live-kpis"></div>
+ <div class="monitor-grid"><div class="monitor-box"><h3>Expediente seleccionado</h3><div id="live-decision"></div><button class="main-btn" id="control-to-case">Abrir expediente</button><div id="dash-recovery"></div></div><div class="monitor-box"><h3>Instancias de control</h3><p><b>Diaria · Compras y unidad:</b> revisar entregas y correcciones.</p><p><b>Semanal · Planificación y jefaturas:</b> recuperar holgura y reasignar apoyo.</p><p><b>Mensual · Dirección y Planificación:</b> ajustar reservas y causas recurrentes.</p></div></div>
+ <div class="monitor-box historical"><h3>Resultados institucionales · línea base histórica y metas propuestas</h3><p class="hint">Referencia del informe final, independiente de la simulación. Publicación, adjudicación y disponibilidad se medirán con hitos reales durante el piloto.</p><table><thead><tr><th>Indicador</th><th>Línea base</th><th>Meta</th></tr></thead><tbody><tr><td>I5 · Inicios vencidos</td><td>27,27% (9/33)</td><td>≤10%</td></tr><tr><td>I6 · Publicación oportuna</td><td>0% (0/9)</td><td>≥80%</td></tr><tr><td>I7 · Adjudicación oportuna</td><td>52,69% (49/93)</td><td>≥80%</td></tr><tr><td>I8 · Servicio crítico oportuno</td><td>Por levantar</td><td>100%</td></tr></tbody></table></div><p class="plan-note">Vista funcional de seguimiento del prototipo, complementaria al dashboard Power BI del informe. Datos simulados; validación con usuarios e integración institucional pendientes. Días hábiles: lunes a viernes, sin feriados.</p></section></main>
  <footer class="foot"><span>SLEP Llanquihue · Prototipo de coordinación de compras · IN5152, Universidad de Chile</span><span>Fotografías: <a href="https://www.eha.cl/noticia/local/en-escuela-rural-colegual-inauguraron-el-primer-paisaje-de-aprendizaje-de-la-comuna-de-llanquihue" target="_blank" rel="noopener noreferrer">Escuela Colegual</a> y <a href="https://www.eha.cl/noticia/local/ninos-mas-activos-y-mejor-convivencia-escuela-de-llanquihue-muestra-resultados-al-transformar-su-patio" target="_blank" rel="noopener noreferrer">Escuela Loncotoro</a> · El Heraldo Austral</span></footer>
  <div class="toast" id="toast" role="status"></div>
  <div class="modal-bg" id="modal-bg"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-heading"><button class="x" id="modal-close" aria-label="Cerrar">×</button><h3 id="modal-heading"></h3><div class="modal-text" id="modal-content"></div></div></div>
@@ -239,85 +165,60 @@
   const stages=[['Consulta de Mercado',15],['Certificado de Disponibilidad Presupuestaria',3],['Carga de presupuesto en Arbologika',1],['Ingreso Árbol Logika',1],['Visación Árbol Logika',10],['Bases Administrativas',25],['Revisión Jurídica',15],['Ajuste y Firma',3],['Envío a Toma de Razón CGR',30],['Publicación en Mercado Público',30],['Evaluación de Ofertas',20],['Adjudicación',5],['Informar CGR Adjudicación',4],['Contrato',10],['Revisión Jurídica Contrato',5],['Resolución y Orden de Compra',2]];
   const actor={unidad:'Unidad requirente',compras:'Compras',planificacion:'Planificación'};
   const stepOwner=['unidad','compras','unidad','compras'];
-  let current=0,advance=0,fixDays=12,step=0,role='unidad',version=0,mailId=0,mails=[],events=[],selectedMail=null,tab='dashboard';
-  let dashboardFilter='all',caseStates=[];
-  const controlDate='2026-09-15';
+  let current=0,advance=0,fixDays=12,step=0,role='unidad',version=0,mailId=0,mails=[],events=[],selectedMail=null,tab='planilla';
+  let controlDate='2026-08-24'; let savedCases={}; let rounds=[]; const reserveBase={79:14,118:21,145:28,179:28}; const factor=c=>c.name.includes('Transporte Escolar')?1.5:c.name.includes('Leña')?1:1.25; const reserveFor=c=>Math.ceil(reserveBase[c.duration]*factor(c));
   let manage={notified:false,ack:false,commitDate:null,escalated:false,correctionDue:null,correctionAck:false};
   const el=id=>document.getElementById(id);
   const day=iso=>new Date(iso+'T12:00:00Z');
   const add=(iso,n)=>{const d=day(iso);d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
   const daysBetween=(a,b)=>Math.round((day(b)-day(a))/86400000);
+  // Calendario demostrativo: lunes a viernes, sin feriados; validar calendario institucional al implementar.
+  const businessAdd=(iso,n)=>{let x=iso;while(n>0){x=add(x,1);if(![0,6].includes(day(x).getUTCDay()))n--}return x};
+  const businessBetween=(a,b)=>{let n=0;for(let x=add(a,1);x<=b;x=add(x,1))if(![0,6].includes(day(x).getUTCDay()))n++;return n};
+  const snapshot=()=>({step,role,version,mailId,mails,events,selectedMail,manage,rounds});
+  const restore=x=>{({step,role,version,mailId,mails,events,selectedMail,manage,rounds}=x)};
+  const stateOf=i=>i===current?{step,manage,rounds,events,mails}:savedCases[i]||{step:0,manage:{},rounds:[],events:[],mails:[]};
+  const projection=x=>{const m=x.manage;return x.step===4?m.approvedDate:x.step===2?businessAdd(m.correctionDue>controlDate?m.correctionDue:controlDate,1):x.step===1||x.step===3?businessAdd(controlDate,1):m.commitDate?businessAdd(m.commitDate>controlDate?m.commitDate:controlDate,3):null};
+  const projectedApproval=()=>projection({step,manage});
+  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function caseInfo(i){const c=cases[i],x=stateOf(i),m=x.manage,a=projection(x),h=a?daysBetween(a,c.start):null,due=x.step===2?m.correctionDue:x.step===0?m.commitDate||(!m.ack&&m.noticeDate?businessAdd(m.noticeDate,2):null):null,late=!!(due&&due<controlDate&&x.step!==4),prep=add(c.start,-reserveFor(c)),needs=x.step===0&&prep<=controlDate&&!m.notified;
+   const status=x.step===4?'Bases aprobadas':late?'Compromiso vencido':m.escalated?'Escalado':x.step===2?'Corrección pendiente':x.step>0?'En revisión':m.commitDate?'Entrega comprometida':m.ack?'Acuse recibido':m.notified?'Aviso pendiente':needs?(c.start<controlDate?'Inicio formal vencido':'Preparación pendiente'):'Programada';
+   const owner=x.step===4?'Compras':(late||m.escalated)&&!m.recovery?'Planificación / jefatura':x.step===1||x.step===3?'Compras':!m.notified?'Planificación':'Unidad requirente';
+   const action=x.step===4?'Continuar trámite formal':m.escalated&&!m.recovery?'Acordar recuperación':x.step===2?'Corregir versión':x.step===1||x.step===3?'Revisar bases':m.commitDate?'Entregar bases':m.ack?'Fijar compromiso':m.notified?'Confirmar recepción':needs?'Activar preparación':'Controlar fecha de preparación';
+   return {i,c,x,h,due,late,needs,status,owner,action,critical:late||m.escalated||h!==null&&h<0||x.step!==4&&c.start<controlDate};}
+  function portfolio(){return cases.map((_,i)=>caseInfo(i)).sort((a,b)=>Number(b.critical)-Number(a.critical)||Number(b.needs)-Number(a.needs)||a.c.start.localeCompare(b.c.start))}
+  function workSummary(id){const p=portfolio();el(id).innerHTML=[['Expedientes en muestra',p.length,'Cartera de demostración'],['Requieren intervención',p.filter(x=>x.critical).length,'Inicio o tarea vencida, o margen negativo'],['Preparación pendiente',p.filter(x=>x.needs).length,'Reserva técnica ya iniciada'],['Bases aprobadas',p.filter(x=>x.x.step===4).length,'Hito técnico, no adjudicación']].map((a,i)=>'<div class="work-stat '+(i===1&&a[1]?'attention':'')+'"><small>'+a[0]+'</small><strong>'+a[1]+'</strong><span>'+a[2]+'</span></div>').join('')}
+  function marginText(x){return x.h===null?'Por estimar':(x.h>0?'+':'')+x.h+' días'}
+  function openCase(i){if(current!==i){savedCases[current]=snapshot();current=i;advance=0;fixDays=12;el('advance').value=0;el('fixdays').value=12;if(savedCases[i])restore(savedCases[i]);else resetProcess();checkDeadlines()}openTab('planilla');el('case-title').scrollIntoView({behavior:'smooth',block:'center'})}
+
+  const defaultCommit=()=>businessAdd(controlDate,2);
+  const nextDue=()=>step===2?manage.correctionDue:step===0&&manage.commitDate?manage.commitDate:step===0&&manage.notified&&!manage.ack?businessAdd(manage.noticeDate,2):null;
+  function advanceClock(target){if(target>controlDate){controlDate=target;checkDeadlines();const here=current,active=snapshot();for(const key of Object.keys(savedCases)){const i=+key;if(i===here)continue;current=i;restore(savedCases[i]);checkDeadlines();savedCases[i]=snapshot()}current=here;restore(active);render();notify('Fecha simulada: '+fmt(controlDate))}}
+  function checkDeadlines(){const due=nextDue();if(!due)return;const key=due+'|'+step;if(controlDate<=due&&businessAdd(controlDate,1)>=due&&manage.preventiveAlert!==key){manage.preventiveAlert=key;events.unshift({date:controlDate,title:'Recordatorio preventivo',who:'planificacion',detail:'Compromiso próximo a vencer: '+fmt(due)});pushMail('Unidad requirente','Compras y Planificación','[RECORDATORIO] '+getCase().name,'La tarea sigue abierta y vence el '+fmt(due)+'.','Confirmar avance y cerrar la tarea antes del vencimiento.')}if(controlDate<=due||manage.deadlineAlert===key)return;manage.deadlineAlert=due+'|'+step;manage.escalated=true;events.unshift({date:controlDate,title:'Vencimiento escalado',who:'planificacion',detail:'Compromiso '+fmt(due)+' · '+fmt(controlDate)+' · se requiere recuperación.'});pushMail('Jefatura de unidad y Planificación','Compras','[ESCALAMIENTO] '+getCase().name,'El compromiso del '+fmt(due)+' se encuentra vencido y sigue abierto.','Acordar apoyo o reasignación; mantener el registro del plazo original.');}
+
   const fmt=iso=>new Intl.DateTimeFormat('es-CL',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'}).format(day(iso)).replace('.','');
   const money=n=>new Intl.NumberFormat('es-CL',{style:'currency',currency:'CLP',maximumFractionDigits:0}).format(n);
   const lag=()=>Math.max(0,fixDays-advance);
   function notify(msg){el('toast').textContent=msg;el('toast').classList.add('show');clearTimeout(notify.timer);notify.timer=setTimeout(()=>el('toast').classList.remove('show'),2600)}
   function getCase(){return cases[current]}
-  function caseSnapshot(i){return i===current?{step,role,version,mails,events,manage}:caseStates[i]||{step:0,role:'unidad',version:0,mails:[],events:[],manage:{notified:false,ack:false,commitDate:null,escalated:false}}}
-  function caseStatus(i){
-   const s=caseSnapshot(i),m=s.manage;
-   if(s.step===4)return 'Bases aprobadas';
-   if(s.step===2)return 'Correcciones pendientes';
-   if(s.step===1||s.step===3)return 'En revisión de Compras';
-   if(m.commitDate)return 'Entrega comprometida';
-   if(m.ack)return 'Acuse recibido';
-   if(m.escalated)return 'Escalado a jefatura';
-   if(m.notified)return 'Aviso pendiente de respuesta';
-   return 'Bases pendientes';
-  }
-  function saveCurrentCase(){caseStates[current]={step,role,version,mailId,mails:[...mails],events:[...events],selectedMail,manage:{...manage}}}
-  function switchCase(i){
-   if(i===current)return;
-   saveCurrentCase();current=i;advance=0;fixDays=12;el('advance').value=0;el('fixdays').value=12;
-   const s=caseStates[i];
-   if(s){step=s.step;role=s.role;version=s.version;mailId=s.mailId;mails=[...s.mails];events=[...s.events];selectedMail=s.selectedMail;manage={...s.manage}}
-   else resetProcess();
-  }
-  function openTab(next){tab=next;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+tab));window.scrollTo({top:0,behavior:'smooth'});render()}
+  function openTab(next){tab=next;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+tab));window.scrollTo({top:0,behavior:'instant'});render()}
   function showModal(title,html){el('modal-heading').textContent=title;el('modal-content').innerHTML=html;el('modal-bg').classList.add('open');el('modal-close').focus()}
   function closeModal(){el('modal-bg').classList.remove('open')}
-  function setCase(i){switchCase(i);render();el('case-title').scrollIntoView({behavior:'smooth',block:'center'})}
-  function renderDashboard(){
-   const ranked=cases.map((_,i)=>i).sort((a,b)=>daysBetween(cases[b].start,controlDate)-daysBetween(cases[a].start,controlDate));
-   const filtered=ranked.filter(i=>{const d=daysBetween(cases[i].start,controlDate);return dashboardFilter==='all'||(dashboardFilter==='late'?d>0:d<=0)});
-   const lateCount=cases.filter(c=>daysBetween(c.start,controlDate)>0).length;
-   document.querySelectorAll('[data-dash-filter]').forEach(b=>{
-    const name=b.dataset.dashFilter,n=name==='all'?cases.length:name==='late'?lateCount:cases.length-lateCount;
-    b.classList.toggle('active',name===dashboardFilter);b.textContent=(name==='all'?'Todos':name==='late'?'Vencidos':'En plazo')+' · '+n;
-   });
-   el('dash-count').textContent=filtered.length+' '+(filtered.length===1?'proceso':'procesos');
-   el('dash-list').innerHTML=filtered.map(i=>{
-    const c=cases[i],d=daysBetween(c.start,controlDate),s=caseSnapshot(i);
-    const unit=c.unit==='No consignada'?'Unidad requirente':c.unit;
-    return '<div class="dash-item '+(d>0?'critical':'')+' '+(current===i?'selected':'')+'"><button class="dash-select" data-select-case="'+i+'"><span><span class="dash-item-name">'+c.name+'</span><span class="dash-meta">'+unit+' · Inicio límite '+fmt(c.start)+'</span><span class="dash-stage">'+caseStatus(i)+'</span></span><span class="dash-days '+(d<=0?'good':'')+'">'+(d>0?'−'+d:-d)+'<small>'+(d>0?'días vencidos':'días disponibles')+'</small></span></button><button class="dash-open" data-open-dash="'+i+'">Gestionar</button></div>';
-   }).join('');
-   el('dash-list').querySelectorAll('[data-select-case]').forEach(b=>b.addEventListener('click',()=>{switchCase(+b.dataset.selectCase);render()}));
-   el('dash-list').querySelectorAll('[data-open-dash]').forEach(b=>b.addEventListener('click',()=>{switchCase(+b.dataset.openDash);openTab('planilla');el('case-title').scrollIntoView({behavior:'smooth',block:'center'})}));
-   const c=getCase(),d=daysBetween(c.start,controlDate);
-   el('dash-focus-name').textContent=c.name;
-   el('dash-status').textContent=caseStatus(current);
-   el('dash-focus-days').textContent=(d>0?'−'+d:-d)+' días';
-   el('dash-focus-days').classList.toggle('good',d<=0);
-   el('dash-focus-detail').textContent='Sin inicio real · Límite '+fmt(c.start)+' · Meta '+fmt(c.meta);
-   const action=step===4?'Compras · Continuar tramitación formal':step===2?'Unidad requirente · Corregir observaciones':step===1||step===3?'Compras · Revisar bases técnicas':!manage.notified?'Unidad requirente · Preparar y entregar bases':!manage.ack?'Unidad requirente · Acusar recepción':!manage.commitDate?'Unidad requirente · Comprometer entrega':'Unidad requirente · Entregar bases comprometidas';
-   el('dash-focus-action').textContent=action;
-   const stagesMini=[['01','Requerimiento','done'],['02','Bases técnicas',step>=1?'done':'active'],['03','Revisión Compras',step===4?'done':step>=1?'active':''],['04','Consulta de mercado',step===4?'active':'']];
-   el('dash-mini-route').innerHTML=stagesMini.map(s=>'<div class="'+s[2]+'"><span>'+s[0]+'</span><strong>'+s[1]+'</strong></div>').join('');
-   el('dash-activity').innerHTML=events.slice(0,3).map(e=>'<div><b>'+e.title+'</b>'+actor[e.who]+'</div>').join('');
-  }
+  function setCase(i){openCase(i)}
   function renderPanorama(){
    const c=getCase(),d=lag(),received=add(c.start,-advance),consult=add(c.start,d),ready=add(c.meta,d),ok=d===0;
    el('hero-date').innerHTML=fmt(c.meta).replace(/(\d{4})$/,'<br>$1');
-   document.querySelector('#page-panorama .hero-content h1').innerHTML=c.name.replace(/ (\d{4})$/,'<br>$1');
-   document.querySelector('#page-panorama .hero-side .sub').textContent=c.duration+' días de proceso planificados';
+   document.querySelector('.hero-content h1').innerHTML=c.name.replace(/ (\d{4})$/,'<br>$1');
+   document.querySelector('.hero-side .sub').textContent=c.duration+' días de proceso planificados';
    el('advance-num').textContent=advance+' días';el('fix-num').textContent=fixDays+' días';
-   el('impact-panel').classList.toggle('ok',ok);el('impact-label').textContent=ok?'EL PROCESO MANTIENE LA FECHA':'DESFASE POTENCIAL DEL SERVICIO';
-   el('impact-number').textContent=ok?'A tiempo':'+'+d+' días';
-   el('impact-paragraph').textContent=ok?'La corrección cabe dentro de la anticipación con que se entregaron las bases.':'Con estas condiciones, la fecha proyectada de término pasa al '+fmt(ready)+'.';
+   el('impact-panel').classList.toggle('ok',ok);el('impact-label').textContent=ok?'HOLGURA CONSERVADA':'DESFASE POTENCIAL DEL SERVICIO';
+   el('impact-number').textContent=ok?(advance-fixDays)+' días':'+'+d+' días';
+   el('impact-paragraph').textContent=ok?'La corrección cabe dentro de la anticipación; se conserva la fecha formal de inicio.':'Con estas condiciones, la fecha proyectada de término pasa al '+fmt(ready)+'.';
    el('step-delivery').textContent=fmt(received);el('step-correction').textContent=fixDays+' días';
    el('step-start').textContent=fmt(consult);el('step-ready').textContent=fmt(ready);el('step-ready-sub').textContent='Meta: '+fmt(c.meta);
    el('calendar-status').className='pill '+(ok?'green':'red');el('calendar-status').textContent=ok?'Dentro del plazo':'Inicio en riesgo';
    ['step-start-wrap','step-ready-wrap'].forEach(id=>el(id).className='chain-item '+(ok?'success':'alert'));
-   el('model-note').textContent='Planilla SLEP: '+c.duration+' días corridos de proceso formal. Los días de corrección representan un escenario de preparación técnica.';
+   el('model-note').textContent='Simulador independiente · Planilla SLEP: '+c.duration+' días corridos de proceso formal. Escenario ilustrativo, supone que los demás hitos conservan su duración.';
    const late=daysBetween(c.start,controlDate);
    el('route-title').textContent=c.name+' · '+(late>0?'Inicio vencido':'Preparación técnica');
    el('route-sub').textContent=late>0?late+' días transcurridos desde el inicio límite, sin fecha real registrada.':-late+' días disponibles hasta la fecha límite de inicio del proceso.';
@@ -325,38 +226,39 @@
    document.querySelectorAll('[data-preset]').forEach(b=>b.classList.toggle('active',+b.dataset.preset===advance));
   }
   function renderPlanilla(){
-   el('plan-rows').innerHTML=cases.map((c,i)=>{const late=daysBetween(c.start,controlDate),state=caseStatus(i),s=caseSnapshot(i);return '<tr class="'+(current===i?'selected':'')+'"><td><div class="case-name">'+c.name+'</div><div class="subrow">'+c.type+' · '+money(c.amount)+'</div></td><td><b>'+fmt(c.meta)+'</b></td><td>'+fmt(c.start)+'</td><td>Sin inicio</td><td><span class="late-value '+(late<=0?'good':'')+'">'+(late>0?'−'+late+' días':-late+' días')+'</span></td><td><span class="case-status '+(s.step===4?'green':late>0?'red':'')+'">'+state+'</span></td><td><button data-case="'+i+'">'+(current===i?'Abierta':'Abrir')+'</button></td></tr>'}).join('');
+   workSummary('work-summary');
+   el('plan-rows').innerHTML=portfolio().map(x=>'<tr class="'+(current===x.i?'selected':'')+'"><td><div class="case-name">'+x.c.name+'</div><div class="subrow">'+x.c.type+' · '+money(x.c.amount)+'</div></td><td><b>'+fmt(x.c.meta)+'</b></td><td>'+fmt(x.c.start)+'</td><td><b class="'+(x.h!==null&&x.h<0?'metric-alert':'')+'">'+marginText(x)+'</b></td><td><span class="case-status '+(x.x.step===4?'green':x.critical?'red':'')+'">'+x.status+'</span></td><td><b>'+x.owner+'</b><div class="subrow">'+x.action+'</div></td><td><button data-case="'+x.i+'">Gestionar</button></td></tr>').join('');
    el('plan-rows').querySelectorAll('[data-case]').forEach(b=>b.addEventListener('click',()=>setCase(+b.dataset.case)));
    el('stage-list').innerHTML=stages.map((s,i)=>'<div class="phase-row"><span>'+String(i+1).padStart(2,'0')+'</span><span>'+s[0]+'</span><b>'+s[1]+' días</b></div>').join('')+'<div class="phase-row"><span></span><strong>TOTAL</strong><b>179 días</b></div>';
    renderManagement();
   }
   function renderManagement(){
-   const c=getCase(),late=daysBetween(c.start,controlDate),reserve=c.duration===179?28:c.duration===79?14:21,reviewDays=c.duration===179?14:c.duration===79?5:7;
+   const c=getCase(),late=daysBetween(c.start,controlDate),reserve=reserveFor(c); el('deadline-strip').innerHTML='<div><small>F · Servicio requerido</small><b>'+fmt(c.meta)+'</b></div><div><small>T · Inicio formal límite</small><b>'+fmt(c.start)+' · '+c.duration+' días</b></div><div><small>R · Reserva técnica simulada</small><b>'+reserve+' días ('+reserveBase[c.duration]+' × '+factor(c).toLocaleString('es-CL')+')</b><small>Preparación: '+fmt(add(c.start,-reserve))+'</small></div>';
    const phase=step===4?5:step>=1?4:manage.commitDate?3:manage.ack?2:manage.notified?1:0;
    const stageNames=['Aviso','Acuse','Compromiso','Entrega','Revisión'];
    el('case-title').textContent=c.name;
    el('manage-stages').innerHTML=stageNames.map((name,i)=>'<span class="'+(phase>i?'done':phase===i?'active':'')+'">'+name+'</span>').join('');
    el('manage-days').textContent=late>0?late+' días':-late+' días';
    el('manage-days').classList.toggle('green',late<=0);
-   el('manage-days-text').textContent=late>0?'Desde el inicio límite sin fecha real registrada.':'Disponibles antes del inicio límite.';
+   el('manage-days-text').textContent=late>0?'Días transcurridos desde el inicio formal límite (simulación).':'Días hasta el inicio formal límite.';
    el('manage-prep').textContent=fmt(add(c.start,-reserve));
-   const estimate=manage.commitDate?add(manage.commitDate,reviewDays+c.duration):null;
+   const approval=projectedApproval(), estimate=approval?add(approval,c.duration):null; el('manage-holga').textContent=approval?(daysBetween(approval,c.start)>=0?'+':'')+daysBetween(approval,c.start)+' días corridos':'Por estimar';
    const estimateLag=estimate?daysBetween(c.meta,estimate):null;
    el('manage-estimated-date').textContent=estimate?fmt(estimate):'Sin fecha';
-   el('manage-estimated-gap').textContent=estimate?(estimateLag>0?estimateLag+' días después de la meta del servicio.':'Dentro de la fecha meta del servicio.')+' Supone '+reviewDays+' días de revisión/corrección y el plazo formal completo.':'A la espera de compromiso de entrega.';
+   el('manage-estimated-gap').textContent=estimate?(estimateLag>0?estimateLag+' días después de la meta del servicio.':'Dentro de la fecha meta del servicio.')+' Proyección a partir de la aprobación técnica y del plazo formal.':'A la espera de compromiso de entrega.';
    let status='',owner='Unidad requirente',body='',buttons='';
    if(step===4){status='Bases aprobadas';owner='Compras';body='<h3>Bases técnicas aprobadas</h3><p>Compras cerró la revisión. El expediente continúa con las bases administrativas y las demás etapas formales.</p>';buttons='<button class="main-btn" data-manage="flow">Ver historial</button>'}
    else if(step===2){status=manage.correctionAck?'Corrección aceptada por unidad':'Observaciones sin acuse';owner='Unidad requirente';body='<h3>'+status+'</h3><p>Compras devolvió observaciones a la versión '+version+'. Plazo de respuesta: <strong>'+fmt(manage.correctionDue)+'</strong>.</p>';buttons=(manage.correctionAck?'<button class="main-btn positive" data-manage="correct">Registrar bases corregidas</button>':'<button class="main-btn" data-manage="ack-correction">Acusar observaciones</button>')+'<button class="outline-btn" data-manage="flow">Abrir expediente</button>'}
    else if(step>=1){status='En revisión de Compras';owner='Compras';body='<h3>En revisión de Compras</h3><p>Versión '+version+' recibida. Compras debe aprobar las bases o devolver observaciones con plazo de corrección.</p>';buttons='<button class="main-btn" data-manage="flow">Abrir revisión</button>'}
-   else if(!manage.notified){status=late>0?'Atraso sin aviso':'Preparación pendiente';body='<h3>'+ (late>0?'Inicio del proceso vencido':'Bases técnicas pendientes')+'</h3><p>Fecha límite: <strong>'+fmt(c.start)+'</strong>. Inicio real sin registrar. Responsable: <strong>Unidad requirente</strong>.</p>';buttons='<button class="main-btn negative" data-manage="alert">'+(late>0?'Generar alerta de atraso':'Generar recordatorio')+'</button>'}
-   else if(!manage.ack){status=manage.escalated?'Escalado a jefatura':'Aviso pendiente de acuse';body='<h3>Respuesta pendiente de la unidad</h3><p>El aviso quedó registrado. La unidad debe confirmar recepción y establecer un compromiso de entrega. Escalamiento previsto tras 2 días hábiles sin respuesta.</p>';buttons='<button class="main-btn" data-manage="ack">Acusar recepción</button>'+(manage.escalated?'':'<button class="outline-btn" data-manage="escalate">Escalar a jefatura</button>')}
-   else if(!manage.commitDate){status='Acuse recibido';body='<h3>Fecha de entrega comprometida</h3><p>La unidad recibió las observaciones y debe registrar cuándo enviará sus bases técnicas.</p><div class="commit-row"><label for="commit-date">Entrega comprometida</label><input type="date" id="commit-date" value="'+add(controlDate,4)+'" min="'+add(controlDate,1)+'" max="'+add(controlDate,30)+'"></div>';buttons='<button class="main-btn" data-manage="commit">Registrar compromiso</button>'}
-   else{status='Compromiso registrado';body='<h3>Entrega comprometida: '+fmt(manage.commitDate)+'</h3><p>La unidad tiene una fecha de respuesta y Compras puede anticipar su revisión. El aviso de atraso sigue asociado al expediente.</p>';buttons='<button class="main-btn positive" data-manage="deliver">Registrar entrega de bases</button><button class="outline-btn" data-manage="flow">Ver seguimiento</button>'}
-   el('manage-status').textContent=status;
-   el('manage-owner').textContent=owner;
-   el('manage-commit').textContent=manage.commitDate?fmt(manage.commitDate):'—';
+   else if(!manage.notified){status=late>0?'Atraso sin aviso':'Preparación pendiente';body='<h3>'+ (late>0?'Inicio del proceso vencido':'Bases técnicas pendientes')+'</h3><p>Fecha límite: <strong>'+fmt(c.start)+'</strong>. Inicio real sin registrar. Responsable: <strong>Unidad requirente</strong>.</p>';buttons='<button class="main-btn negative" data-manage="alert">'+(late>0?'Gestionar inicio vencido':'Activar preparación')+'</button>'}
+   else if(!manage.ack){status=manage.escalated?'Escalado a jefatura':'Aviso pendiente de acuse';body='<h3>Respuesta pendiente de la unidad</h3><p>El aviso quedó registrado. La unidad debe confirmar recepción y establecer un compromiso de entrega. Escalamiento al vencer el plazo de respuesta de 2 días hábiles (simulación).</p>';buttons='<button class="main-btn" data-manage="ack">Acusar recepción</button>'+(manage.escalated?'':'<button class="outline-btn" data-manage="escalate">Solicitar apoyo de jefatura</button>')}
+   else if(!manage.commitDate){status='Acuse recibido';body='<h3>Fecha de entrega comprometida</h3><p>La unidad confirmó el aviso y debe fijar la primera entrega, dejando margen para la revisión y las correcciones.</p><div class="commit-row"><label for="commit-date">Entrega comprometida</label><input type="date" id="commit-date" value="'+defaultCommit()+'" min="'+add(controlDate,1)+'" max="'+add(controlDate,30)+'"></div>';buttons='<button class="main-btn" data-manage="commit">Registrar compromiso</button>'}
+   else{status='Compromiso registrado';body='<h3>Entrega comprometida: '+fmt(manage.commitDate)+'</h3><p>La unidad tiene una fecha de respuesta y Compras puede anticipar su revisión. La fecha original queda registrada para medir el cumplimiento.</p>';buttons='<button class="main-btn positive" data-manage="deliver">Registrar entrega de bases</button><button class="outline-btn" data-manage="flow">Ver seguimiento</button>'}
+   if(manage.escalated&&step!==4)status+=' · Escalado'; el('manage-status').textContent=status;
+   el('manage-owner').textContent=caseInfo(current).owner;
+   el('manage-commit').textContent=step===2?fmt(manage.correctionDue):manage.commitDate?fmt(manage.commitDate):'—';
    el('manage-task').innerHTML=body+'<div class="case-actions">'+buttons+'</div>';
-   el('manage-task').querySelectorAll('[data-manage]').forEach(b=>b.addEventListener('click',()=>manageAction(b.dataset.manage)));
+   el('manage-task').querySelectorAll('[data-manage]').forEach(b=>b.addEventListener('click',()=>manageAction(b.dataset.manage)));renderRecovery('manage-recovery');
    el('manage-mail').innerHTML=mails.length?'<div class="mini-email"><b>'+mails[0].subject+'</b><small>Para: '+mails[0].to+' · CC: '+mails[0].cc+'</small><button id="manage-view-mail">Abrir correo</button></div>':'';
    if(mails.length)el('manage-view-mail').addEventListener('click',()=>{selectedMail=mails[0].id;openTab('avisos')});
   }
@@ -364,31 +266,31 @@
    const c=getCase(),late=daysBetween(c.start,controlDate);
    if(kind==='flow'){openTab('flujo');return}
    if(kind==='alert'&&!manage.notified&&step===0){
-    manage.notified=true;events.unshift({title:'Aviso de plazo generado',who:'planificacion',detail:late>0?late+' días desde el inicio límite; sin fecha real.':'Recordatorio de preparación técnica.'});
+    manage.notified=true;manage.noticeDate=controlDate;events.unshift({date:controlDate,title:'Aviso de plazo generado',who:'planificacion',detail:late>0?late+' días desde el inicio límite; sin fecha real.':'Recordatorio de preparación técnica.'});
     pushMail('Unidad requirente','Compras y Planificación',(late>0?'[ATRASO '+late+' DÍAS] ':'[PREPARACIÓN] ')+c.name,'El inicio límite del proceso es '+fmt(c.start)+'. '+(late>0?'Han transcurrido '+late+' días sin fecha de inicio registrada.':'Se requiere preparar las bases técnicas con anticipación.')+' Se necesita confirmar recepción y definir una fecha de entrega.','Acusar recepción y registrar fecha comprometida de entrega.');
-   }else if(kind==='ack'&&manage.notified){manage.ack=true;events.unshift({title:'Acuse de unidad registrado',who:'unidad',detail:'La unidad confirmó recepción del aviso.'});}
+   }else if(kind==='ack'&&manage.notified){manage.ack=true;events.unshift({date:controlDate,title:'Acuse de unidad registrado',who:'unidad',detail:'La unidad confirmó recepción del aviso.'});}
    else if(kind==='commit'&&manage.ack&&!manage.commitDate){
     const v=(fromMail?el('mail-commit-date'):el('commit-date'))?.value;
     if(!v||v<add(controlDate,1)||v>add(controlDate,30)){notify('Fecha fuera del rango permitido');return}
-    manage.commitDate=v;events.unshift({title:'Compromiso de entrega registrado',who:'unidad',detail:'Entrega comprometida para '+fmt(v)+'.'});
+    manage.commitDate=v;events.unshift({date:controlDate,title:'Compromiso de entrega registrado',who:'unidad',detail:'Entrega comprometida para '+fmt(v)+'.'});
     pushMail('Compras y Planificación','Unidad requirente','Compromiso de entrega · '+c.name,'La unidad confirmó la entrega de bases técnicas para el '+fmt(v)+'.','Programar revisión y controlar el cumplimiento del compromiso.');
    }else if(kind==='escalate'&&manage.notified&&!manage.ack&&!manage.escalated){
-    manage.escalated=true;events.unshift({title:'Escalamiento registrado',who:'planificacion',detail:'Sin acuse de la unidad; se deriva a jefatura.'});
+    manage.escalated=true;events.unshift({date:controlDate,title:'Escalamiento registrado',who:'planificacion',detail:'Sin acuse de la unidad; Planificación solicita apoyo de jefatura.'});
     pushMail('Jefatura de unidad y Planificación','Compras','Sin acuse · '+c.name,'El aviso de atraso no registra respuesta de la unidad responsable. Inicio límite: '+fmt(c.start)+'.','Contactar responsable y fijar plan de recuperación.');
-   }else if(kind==='deliver'&&manage.commitDate&&step===0){perform('send');return}
-   else if(kind==='ack-correction'&&step===2){manage.correctionAck=true;events.unshift({title:'Observaciones recibidas',who:'unidad',detail:'La unidad confirmó la tarea de corrección con vencimiento '+fmt(manage.correctionDue)+'.'});}
+   }else if(kind==='deliver'&&manage.commitDate&&step===0){perform('send');openTab('flujo');return}
+   else if(kind==='ack-correction'&&step===2){manage.correctionAck=true;events.unshift({date:controlDate,title:'Observaciones recibidas',who:'unidad',detail:'La unidad confirmó la tarea de corrección con vencimiento '+fmt(manage.correctionDue)+'.'});}
    else if(kind==='correct'&&step===2&&manage.correctionAck){perform('correct');return}
    render();
   }
-  function resetProcess(){step=0;role='unidad';version=0;mailId=0;mails=[];selectedMail=null;manage={notified:false,ack:false,commitDate:null,escalated:false,correctionDue:null,correctionAck:false};events=[{title:'Requerimiento registrado',who:'planificacion',detail:'Se definió la fecha meta del servicio.'}]}
+  function resetProcess(){step=0;role='unidad';version=0;mailId=0;mails=[];selectedMail=null;manage={notified:false,ack:false,commitDate:null,escalated:false,correctionDue:null,correctionAck:false,noticeDate:null,firstDelivery:null,approvedDate:null,deadlineAlert:null,preventiveAlert:null,recovery:null};rounds=[];events=[{date:controlDate,title:'Requerimiento registrado',who:'planificacion',detail:'Se definió la fecha meta del servicio.'}]}
   function pushMail(to,cc,subject,body,actionText){
-   const m={id:++mailId,to,cc,subject,body,actionText,title:subject};mails.unshift(m);selectedMail=m.id;notify('Correo preparado para '+to);return m;
+   const m={id:++mailId,date:controlDate,to,cc,subject,body,actionText,title:subject};mails.unshift(m);selectedMail=m.id;notify('Correo preparado para '+to);return m;
   }
   function perform(which){
-   if(which==='send'&&step===0){step=1;version=1;events.unshift({title:'Bases técnicas entregadas',who:'unidad',detail:'Versión 1 disponible para Compras.'});pushMail('Compras','Unidad requirente','Bases recibidas · '+getCase().name,'La unidad requirente entregó las bases técnicas para revisión.','Revisar la versión 1 y aprobar o devolver observaciones.')}
-   else if(which==='return'&&(step===1||step===3)){step=2;manage.correctionDue=add(manage.commitDate||controlDate,getCase().duration===179?14:7);manage.correctionAck=false;events.unshift({title:'Observaciones devueltas',who:'compras',detail:'Versión '+version+'. Plazo orientativo de corrección: '+fmt(manage.correctionDue)+'.'});pushMail('Unidad requirente','Compras y Planificación','Observaciones · '+getCase().name,'Compras devolvió la versión '+version+' de las bases técnicas. Fecha de referencia para corrección: '+fmt(manage.correctionDue)+'.','Acusar observaciones, corregir criterios y enviar nueva versión.')}
-   else if(which==='correct'&&step===2){step=3;version+=1;events.unshift({title:'Bases corregidas entregadas',who:'unidad',detail:'Versión '+version+' disponible para segunda revisión.'});pushMail('Compras','Unidad requirente','Bases corregidas · versión '+version,'La unidad requirente respondió las observaciones y entregó una nueva versión.','Revisar y resolver las observaciones pendientes.')}
-   else if(which==='approve'&&(step===1||step===3)){step=4;events.unshift({title:'Bases técnicas aprobadas',who:'compras',detail:'La documentación puede continuar con las siguientes etapas.'});pushMail('Planificación','Compras','Bases técnicas aprobadas','Compras aprobó las bases técnicas de '+getCase().name+'.','Registrar el hito y actualizar la planificación.')}
+   if(which==='send'&&step===0){if(!manage.commitDate){notify('Primero registra el compromiso de entrega');openTab('planilla');return}step=1;role='compras';version=1;manage.firstDelivery=controlDate;manage.escalated=false;events.unshift({date:controlDate,title:'Bases técnicas entregadas',who:'unidad',detail:'Versión 1 disponible para Compras.'});pushMail('Compras','Unidad requirente','Bases recibidas · '+getCase().name,'La unidad requirente entregó las bases técnicas para revisión.','Revisar la versión 1 y aprobar o devolver observaciones.')}
+   else if(which==='return'&&(step===1||step===3)){step=2;role='unidad';manage.recovery=null;manage.correctionDue=businessAdd(controlDate,2);manage.correctionAck=false;manage.escalated=false;rounds.push({version,opened:controlDate,due:manage.correctionDue,closed:null,reason:'Criterios de evaluación, referencias a marcas y antecedentes técnicos'});events.unshift({date:controlDate,title:'Observaciones devueltas',who:'compras',detail:'Versión '+version+'. Plazo de corrección (2 días hábiles): '+fmt(manage.correctionDue)+'.'});pushMail('Unidad requirente','Compras y Planificación','Observaciones · '+getCase().name,'Compras devolvió la versión '+version+' de las bases técnicas. Fecha de referencia para corrección: '+fmt(manage.correctionDue)+'.','Acusar observaciones, corregir criterios y enviar nueva versión.')}
+   else if(which==='correct'&&step===2){if(!manage.correctionAck){notify('Primero acusa recepción de las observaciones');return}step=3;role='compras';version+=1;rounds[rounds.length-1].closed=controlDate;manage.escalated=false;events.unshift({date:controlDate,title:'Bases corregidas entregadas',who:'unidad',detail:'Versión '+version+' disponible para segunda revisión.'});pushMail('Compras','Unidad requirente','Bases corregidas · versión '+version,'La unidad requirente respondió las observaciones y entregó una nueva versión.','Revisar y resolver las observaciones pendientes.')}
+   else if(which==='approve'&&(step===1||step===3)){step=4;role='planificacion';manage.approvedDate=controlDate;manage.escalated=false;events.unshift({date:controlDate,title:'Bases técnicas aprobadas',who:'compras',detail:'La documentación puede continuar con las siguientes etapas.'});pushMail('Planificación','Compras','Bases técnicas aprobadas','Compras aprobó las bases técnicas de '+getCase().name+'.','Registrar el hito y actualizar la planificación.')}
    render();
   }
   function renderFlow(){
@@ -402,30 +304,30 @@
    el('workflow-state').textContent=status[step];el('workflow-state').className='pill '+(step===4?'green':step===2?'red':'');
    document.querySelectorAll('[data-role]').forEach(b=>b.classList.toggle('active',b.dataset.role===role));
    el('flow-steps').innerHTML=['Entrega','Revisión','Corrección','Aprobación'].map((name,i)=>'<div class="flow-step '+(step===i?'now':step>i?'done':'')+'"><small>'+(step>i?'✓':String(i+1).padStart(2,'0'))+' · '+actor[stepOwner[i]]+'</small><b>'+name+'</b><span>'+(step===i?'En curso':step>i?'Completada':'Pendiente')+'</span></div>').join('');
-   el('action-owner').textContent=step===4?'Hito completado':'Tarea asignada · '+actor[owner];el('action-heading').textContent=actionName[step];el('action-description').textContent=actionDesc[step];
+   el('action-owner').textContent=step===4?'Hito completado':'Tarea asignada · '+actor[owner];el('action-heading').textContent=actionName[step];el('action-description').textContent=actionDesc[step]+(step===2?' Compromiso original de corrección: '+fmt(manage.correctionDue)+'.'+(controlDate>manage.correctionDue?' Plazo vencido.':'') : step===0&&manage.commitDate?' Primera entrega comprometida: '+fmt(manage.commitDate)+'.':'');
    let buttons='';
-   if(step===4)buttons='<span class="pill green" style="font-size:18px;padding:13px 20px">✓ Bases aprobadas</span>';
+   if(step===4)buttons='<span class="pill green" style="font-size:18px;padding:13px 20px">✓ Bases aprobadas</span><button class="outline-btn" id="flow-to-dashboard">Ver impacto en dashboard</button>';
    else if(role!==owner)buttons='<button class="main-btn" data-switch="'+owner+'">Cambiar a '+actor[owner]+'</button>';
-   else if(step===0)buttons='<button class="main-btn" data-do="send">Entregar a Compras</button>';
+   else if(step===0)buttons=manage.commitDate?'<button class="main-btn" data-do="send">Entregar a Compras</button>':'<button class="main-btn" data-open-plan>Registrar compromiso de entrega</button>';
    else if(step===1||step===3)buttons='<button class="main-btn negative" data-do="return">Devolver observaciones</button><button class="main-btn positive" data-do="approve">Aprobar bases</button>';
-   else buttons='<button class="main-btn" data-do="correct">Enviar corrección a Compras</button>';
-   el('action-buttons').innerHTML=buttons;
+   else buttons=manage.correctionAck?'<button class="main-btn" data-do="correct">Enviar corrección a Compras</button>':'<button class="main-btn" data-ack-correction>Acusar observaciones</button>';
+   el('action-buttons').innerHTML=buttons;el('flow-to-dashboard')?.addEventListener('click',()=>openTab('control'));renderRecovery('flow-recovery'); el('action-buttons').querySelector('[data-open-plan]')?.addEventListener('click',()=>{openTab('planilla');el('case-title').scrollIntoView({block:'center'})}); el('action-buttons').querySelector('[data-ack-correction]')?.addEventListener('click',()=>manageAction('ack-correction')); 
    el('action-buttons').querySelectorAll('[data-switch]').forEach(b=>b.addEventListener('click',()=>{role=b.dataset.switch;renderFlow()}));
    el('action-buttons').querySelectorAll('[data-do]').forEach(b=>b.addEventListener('click',()=>perform(b.dataset.do)));
    const files=step===0?['Borrador de bases técnicas']:['Bases_tecnicas_v1.pdf'];
    if(step>=2)files.push('Observaciones_Compras.docx');
    for(let v=2;v<=version;v++)files.push('Bases_tecnicas_v'+v+'.pdf');
    el('docchips').innerHTML=files.map(f=>'<button class="filechip" data-doc="'+f+'">▤ '+f+'</button>').join('');
-   el('docchips').querySelectorAll('[data-doc]').forEach(b=>b.addEventListener('click',()=>showModal('Documento del proceso','<p><strong>'+b.dataset.doc+'</strong></p><div class="modal-box">'+(b.dataset.doc.includes('Observaciones')?'• Sustituir referencias a marcas por especificaciones técnicas.<br>• Definir criterios de evaluación objetivos.<br>• Completar antecedentes técnicos.':'Documento asociado al expediente técnico.')+'</div><p>Archivo de referencia del proceso.</p>')));
-   el('inbox-who').textContent=actor[role].toUpperCase();el('inbox-heading').textContent=owner===role?'1 tarea pendiente':step===4?'Hito completado':'Sin tarea pendiente';
+   el('docchips').querySelectorAll('[data-doc]').forEach(b=>b.addEventListener('click',()=>showModal('Documento del proceso','<p><strong>'+b.dataset.doc+'</strong></p><div class="modal-box">'+(b.dataset.doc.includes('Observaciones')?'• Sustituir referencias a marcas por especificaciones técnicas.<br>• Definir criterios de evaluación objetivos.<br>• Completar antecedentes técnicos.':'Documento asociado al expediente técnico.')+'</div><p>Documento ilustrativo de la demostración, no archivo institucional real.</p>')));
+   el('inbox-who').textContent=actor[role].toUpperCase();el('inbox-heading').textContent=role==='planificacion'&&manage.escalated?'Requiere intervención':owner===role?'1 tarea pendiente':step===4?'Hito completado':'Sin tarea pendiente';
    el('inbox-description').textContent=owner===role?actionName[step]+'.':step===4?'Las bases técnicas están aprobadas.':'La tarea está actualmente en '+actor[owner]+'.';
-   el('history-items').innerHTML=events.map(e=>'<div class="history-item"><b>'+e.title+'</b><span>'+actor[e.who]+' · '+e.detail+'</span></div>').join('');
+   el('history-items').innerHTML=events.map(e=>'<div class="history-item"><b>'+e.title+'</b><span>'+(e.date?fmt(e.date)+' · ':'')+actor[e.who]+' · '+e.detail+'</span></div>').join('');
    el('flow-latest').innerHTML=mails.length?'<strong style="font-size:19px">'+mails[0].subject+'</strong><p style="font-size:16px;margin:8px 0">Para: '+mails[0].to+'</p><button class="outline-btn" id="view-newest">Ver correo</button>':'<p class="no-mail">Sin notificaciones registradas.</p>';
    if(mails.length)el('view-newest').addEventListener('click',()=>{selectedMail=mails[0].id;openTab('avisos')});
   }
   function testAlert(kind){
    const c=getCase();
-   if(kind==='28')pushMail('Unidad requirente','Compras y Planificación','Preparación técnica · '+c.name,'Comienza la reserva para elaborar y revisar las bases técnicas. Inicio límite del proceso formal: '+fmt(c.start)+'.','Designar responsable y preparar la primera versión.');
+   if(kind==='28')pushMail('Unidad requirente','Compras y Planificación','Preparación técnica · '+c.name,'Comienza la reserva de '+reserveFor(c)+' días para elaborar y revisar las bases técnicas. Inicio límite del proceso formal: '+fmt(c.start)+'.','Designar responsable y preparar la primera versión.');
    if(kind==='7')pushMail('Unidad requirente','Compras y Planificación','Recordatorio de plazo · '+c.name,'Quedan 7 días para el inicio límite del proceso ('+fmt(c.start)+'). Se requiere confirmar el avance de las bases técnicas.','Confirmar recepción, fecha prevista de entrega y correcciones pendientes.');
    if(kind==='0'){
     if(!manage.notified&&step===0){manageAction('alert');}
@@ -446,24 +348,31 @@
    if(manage.notified&&step===0){
     if(!manage.ack){direct.style.display='inline-block';direct.textContent='Acusar recepción';direct.dataset.action='ack';el('mail-action').textContent='Pendiente · acuse de la unidad requirente y fecha comprometida.'}
     else if(!manage.commitDate){
-     const div=document.createElement('div');div.className='commit-row';div.id='mail-commit-row';div.innerHTML='<label for="mail-commit-date">Fecha comprometida</label><input id="mail-commit-date" type="date" value="'+add(controlDate,4)+'" min="'+add(controlDate,1)+'" max="'+add(controlDate,30)+'">';el('mail-action').after(div);
+     const div=document.createElement('div');div.className='commit-row';div.id='mail-commit-row';div.innerHTML='<label for="mail-commit-date">Fecha comprometida</label><input id="mail-commit-date" type="date" value="'+defaultCommit()+'" min="'+add(controlDate,1)+'" max="'+add(controlDate,30)+'">';el('mail-action').after(div);
      direct.style.display='inline-block';direct.textContent='Registrar compromiso';direct.dataset.action='commit';el('mail-action').textContent='Acuse recibido · pendiente fecha comprometida de entrega.';
     }else{direct.style.display='inline-block';direct.textContent='Registrar entrega';direct.dataset.action='deliver';el('mail-action').textContent='Compromiso vigente · bases técnicas para '+fmt(manage.commitDate)+'.'}
    }else if(step===2){
     direct.style.display='inline-block';direct.textContent=manage.correctionAck?'Registrar corrección':'Acusar observaciones';direct.dataset.action=manage.correctionAck?'correct':'ack-correction';el('mail-action').textContent='Observaciones · corrección comprometida para '+fmt(manage.correctionDue)+'.';
    }else if(step===4){el('mail-action').textContent='Hito completado · bases técnicas aprobadas por Compras.'}
    else if(step===1||step===3){el('mail-action').textContent='Revisión activa · Compras debe aprobar o devolver observaciones.'}
+   if(m.id!==mails[0]?.id){direct.style.display='none';el('mail-commit-row')?.remove();el('mail-action').textContent='Aviso histórico · '+m.actionText;}
   }
-  function render(){renderDashboard();renderPanorama();renderPlanilla();renderFlow();renderMails()}
+  function renderRecovery(id){const node=el(id);if(!node)return;const r=manage.recovery;node.innerHTML=manage.escalated?'<div class="recovery-panel"><strong>Intervención de Planificación y jefatura</strong><p>El compromiso original se mantiene para medir el atraso.</p>'+ (r?'<p><b>'+esc(r.action)+'</b> · '+esc(r.owner)+' · '+fmt(r.date)+'</p>':'<button class="outline-btn" data-recover>Registrar medida de recuperación</button>')+'</div>':r?'<div class="recovery-panel resolved"><strong>Medida registrada</strong><p>'+esc(r.action)+' · '+esc(r.owner)+' · '+fmt(r.date)+'</p></div>':'';node.querySelector('[data-recover]')?.addEventListener('click',recoveryDialog)}
+  function recoveryDialog(){showModal('Medida de recuperación','<p>Registre la decisión de Planificación y jefatura. No se modifica el compromiso original.</p><label>Acción acordada<select id="recovery-action"><option>Priorizar revisión y corrección del expediente</option><option>Asignar apoyo técnico a la unidad requirente</option><option>Reasignar capacidad de revisión</option></select></label><label>Responsable de ejecución<select id="recovery-owner"><option>Unidad requirente</option><option>Compras</option><option>Planificación</option></select></label><label>Fecha de seguimiento<input type="date" id="recovery-date" value="'+businessAdd(controlDate,1)+'" min="'+controlDate+'"></label><button class="main-btn" id="save-recovery">Registrar acuerdo</button>');el('save-recovery').onclick=()=>{const date=el('recovery-date').value;if(!date||date<controlDate){notify('Seleccione una fecha válida');return}manage.recovery={action:el('recovery-action').value,owner:el('recovery-owner').value,date};events.unshift({date:controlDate,title:'Medida de recuperación acordada',who:'planificacion',detail:manage.recovery.action+' · '+manage.recovery.owner+' · seguimiento '+fmt(date)});pushMail(manage.recovery.owner,'Planificación y jefatura','Medida de recuperación · '+getCase().name,manage.recovery.action,'Informar avance al '+fmt(date)+'. Se conserva el compromiso original.');closeModal();render()}}
+  function renderControl(){
+   workSummary('dash-summary');const p=portfolio();el('dash-priority').innerHTML=p.map(x=>'<tr><td><b>'+x.c.name+'</b></td><td class="'+(x.critical?'metric-alert':'')+'">'+x.status+'</td><td>'+marginText(x)+'</td><td><b>'+x.owner+'</b><div class="subrow">'+x.action+'</div></td><td><button class="outline-btn" data-dash-case="'+x.i+'">Abrir</button></td></tr>').join('');el('dash-priority').querySelectorAll('[data-dash-case]').forEach(b=>b.onclick=()=>openCase(+b.dataset.dashCase));
+   const all=p.map(x=>x.x),eligible=all.filter(x=>x.manage.commitDate&&(x.manage.firstDelivery||controlDate>x.manage.commitDate)),onTime=eligible.filter(x=>x.manage.firstDelivery&&x.manage.firstDelivery<=x.manage.commitDate).length,rs=all.flatMap(x=>x.rounds),closed=rs.filter(r=>r.closed),open=rs.filter(r=>!r.closed),overdue=open.filter(r=>controlDate>r.due).length,lateClosed=closed.filter(r=>r.closed>r.due).length,trace=rs.filter(r=>r.version&&r.reason&&r.due).length;
+   const pct=(n,d)=>d?Math.round(n/d*100)+'%':'Sin casos';const avg=closed.length?closed.reduce((a,r)=>a+businessBetween(r.opened,r.closed),0)/closed.length:null;
+   const rows=[['I1 · Primera entrega a tiempo',pct(onTime,eligible.length),'Meta ≥90%',onTime+' de '+eligible.length+' entregas exigibles',eligible.length?onTime/eligible.length>=.9:null],['I2 · Tiempo medio de corrección',avg===null?'Sin casos':avg.toLocaleString('es-CL',{maximumFractionDigits:1})+' d.h.','Meta ≤2 d.h.',closed.length+' rondas cerradas · '+lateClosed+' fuera de plazo',avg===null?null:avg<=2],['I3 · Correcciones abiertas vencidas',pct(overdue,open.length),'Meta 0%',overdue+' de '+open.length+' correcciones abiertas',open.length?overdue===0:null],['I4 · Devoluciones trazables',pct(trace,rs.length),'Meta 100%',trace+' de '+rs.length+' devoluciones registradas',rs.length?trace===rs.length:null]];
+   el('live-kpis').innerHTML=rows.map(r=>'<div class="work-stat"><small>'+r[0]+'</small><strong class="'+(r[4]===null?'':r[4]?'metric-ok':'metric-alert')+'">'+r[1]+'</strong><b>'+r[2]+'</b><span>'+r[3]+'</span></div>').join('');
+   const x=caseInfo(current);el('live-decision').innerHTML='<p><b>'+x.c.name+'</b> · '+x.status+'</p><p>Holgura proyectada: <b class="'+(x.h!==null&&x.h<0?'metric-alert':'')+'">'+marginText(x)+'</b></p><p><b>'+x.owner+':</b> '+x.action+'.</p>'+(step===4?'<p>La aprobación técnica permite continuar el trámite formal; no acredita adjudicación ni disponibilidad.</p>':'');renderRecovery('dash-recovery');
+  }
+  function render(){el('case-context').textContent='Expediente: '+getCase().name;el('sim-date').textContent=fmt(controlDate);el('control-date-label').textContent='Control simulado al '+fmt(controlDate);el('reserve-circle').textContent=reserveFor(getCase());el('advance-due').disabled=!nextDue()||businessAdd(nextDue(),1)<=controlDate;renderPanorama();renderPlanilla();renderFlow();renderMails();renderControl();}
+  el('advance-day').addEventListener('click',()=>advanceClock(businessAdd(controlDate,1)));el('advance-due').addEventListener('click',()=>{const d=nextDue();if(d)advanceClock(businessAdd(d,1))});
+  el('fullscreen').addEventListener('click',()=>{if(document.fullscreenElement)document.exitFullscreen?.();else document.documentElement.requestFullscreen?.().catch(()=>notify('Pantalla completa no disponible'))});
+  el('control-to-case').addEventListener('click',()=>openCase(current));
+
   document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>openTab(b.dataset.tab)));
-  document.querySelectorAll('[data-dash-filter]').forEach(b=>b.addEventListener('click',()=>{
-   dashboardFilter=b.dataset.dashFilter;
-   const visible=cases.map((c,i)=>({i,d:daysBetween(c.start,controlDate)})).filter(x=>dashboardFilter==='all'||(dashboardFilter==='late'?x.d>0:x.d<=0));
-   if(visible.length&&!visible.some(x=>x.i===current))switchCase(visible[0].i);
-   render();
-  }));
-  el('dash-open').addEventListener('click',()=>{openTab('planilla');el('case-title').scrollIntoView({behavior:'smooth',block:'center'})});
-  el('dash-flow').addEventListener('click',()=>openTab('flujo'));
   document.querySelectorAll('[data-role]').forEach(b=>b.addEventListener('click',()=>{role=b.dataset.role;renderFlow()}));
   document.querySelectorAll('[data-alert]').forEach(b=>b.addEventListener('click',()=>testAlert(b.dataset.alert)));
   el('goto-alert').addEventListener('click',()=>{openTab('planilla');el('case-title').scrollIntoView({behavior:'smooth',block:'center'})});
@@ -473,7 +382,7 @@
   el('advance').addEventListener('input',e=>{advance=+e.target.value;renderPanorama()});
   el('fixdays').addEventListener('input',e=>{fixDays=+e.target.value;renderPanorama()});
   el('modal-close').addEventListener('click',closeModal);el('modal-bg').addEventListener('click',e=>{if(e.target===el('modal-bg'))closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
-  el('reset-all').addEventListener('click',()=>{caseStates=[];current=0;dashboardFilter='all';advance=0;fixDays=12;el('advance').value=0;el('fixdays').value=12;resetProcess();openTab('dashboard');notify('Cartera restablecida')});
+  el('reset-all').addEventListener('click',()=>{current=0;advance=0;fixDays=12;controlDate='2026-08-24';savedCases={};el('advance').value=0;el('fixdays').value=12;resetProcess();openTab('planilla');notify('Simulación restablecida')});
   resetProcess();render();
  })();
  </script>
